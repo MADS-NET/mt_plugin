@@ -33,15 +33,15 @@ std::string sanitize_metric_name(std::string name) {
   return name;
 }
 
-rerun::datatypes::Vec3D axis_translation(const std::string& axis, double value) {
+rerun::encodings::Vec3D axis_translation(const std::string& axis, double value) {
   const auto v = static_cast<float>(value);
   if (axis == "x") {
-    return rerun::datatypes::Vec3D(v, 0.0F, 0.0F);
+    return rerun::encodings::Vec3D(v, 0.0F, 0.0F);
   }
   if (axis == "y") {
-    return rerun::datatypes::Vec3D(0.0F, v, 0.0F);
+    return rerun::encodings::Vec3D(0.0F, v, 0.0F);
   }
-  return rerun::datatypes::Vec3D(0.0F, 0.0F, v);
+  return rerun::encodings::Vec3D(0.0F, 0.0F, v);
 }
 
 }  // namespace
@@ -77,7 +77,7 @@ struct MachineViewer::Impl {
     }
 
     if (_tool_loaded) {
-      const auto tip = rerun::datatypes::Vec3D(
+      const auto tip = rerun::encodings::Vec3D(
         static_cast<float>(xyz[0]),
         static_cast<float>(xyz[1]),
         static_cast<float>(xyz[2] - _tool_length + _tool_z_offset)
@@ -305,7 +305,7 @@ private:
   bool _tool_loaded = false;
   double _tool_length = 0.0;
   double _tool_diameter = 0.0;
-  std::vector<rerun::datatypes::Vec3D> _tool_tip_trace;
+  std::vector<rerun::encodings::Vec3D> _tool_tip_trace;
 };
 
 MachineViewer::MachineViewer(

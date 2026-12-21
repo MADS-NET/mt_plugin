@@ -66,7 +66,7 @@ FetchContent_Declare(json
 )
 
 FetchContent_Declare(rerun_cpp_sdk
-  URL https://github.com/rerun-io/rerun/releases/download/0.43.2/rerun_cpp_sdk.zip
+  URL https://github.com/rerun-io/rerun/releases/download/0.47.0/rerun_cpp_sdk.zip
   EXCLUDE_FROM_ALL
   # Arrow (a rerun dependency) is downloaded as a tarball, so "git apply" in
   # rerun's own PATCH_COMMAND always fails silently. We replace it with a

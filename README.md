@@ -29,7 +29,7 @@ The easiest way to install the Rerun viewer is via pip:
 ```sh
 python3 -mvenv .venv
 source .venv/bin/activate # or, on Windows: .venv\script\activate.ps1
-pip install rerun-sdk==0.43.2
+pip install rerun-sdk==0.47.0
 ```
 
 **Note that on Windows, you shall use a PowerShell terminal**
@@ -78,7 +78,7 @@ Provided that you have a running broker and the settings contain a `[machinetool
 cd <unzipped folder>
 python -mvenv .venv
 .\.venv\script\activate.ps1
-pip install rerun-sdk==0.43.2
+pip install rerun-sdk==0.47.0
 mads sink lib/machinetool.plugin
 ```
 
@@ -89,7 +89,7 @@ cd <unzipped folder>
 xattr -dr com.apple.quarantine .
 python -mvenv .venv
 source .venv/bin/activate
-pip install rerun-sdk==0.43.2
+pip install rerun-sdk==0.47.0
 mads sink lib/machinetool.plugin
 ```
 
