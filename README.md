@@ -7,7 +7,7 @@ This is a Sink plugin for [MADS](https://github.com/MADS-NET/MADS).
 
 This plugin visualizes on [Rerun](https://rerun.io) a 3D model of a machine tool, updating axes positions according to the received commands. It is just a viewer and does not provide any dinamics simulation. Foor that, head to <https://gitbub.com/mads-net/FMU_agent>.
 
-> *Required MADS version: 2.4.3.* or later
+> *Required MADS version: 3.0.0.* or later
 > This version won't work with earlier versions of MADS.
 
 ## Supported platforms
@@ -29,7 +29,7 @@ The easiest way to install the Rerun viewer is via pip:
 ```sh
 python3 -mvenv .venv
 source .venv/bin/activate # or, on Windows: .venv\script\activate.ps1
-pip install rerun-sdk==0.31.4
+pip install rerun-sdk==0.43.2
 ```
 
 **Note that on Windows, you shall use a PowerShell terminal**
@@ -53,10 +53,17 @@ cmake --build build --config Release
 
 > Note: on Windows, the plugin won't work if you DO NOT compile it in **Release** mode. Recent versions of this repository automatically set the build type to Release, but if you are using an older version, you must explicitly specify it by appending `-DCMAKE_BUILD_TYPE=Release` in the first command above.
 
-Once compiled, provided that you have a running broker and the settings contain a `[machinetool]` section, you may run the plugin from the same termninal in which you have activated the Python venv:
+Install the plugin in MADS:
 
 ```sh
-mads sink build/machinetool.plugin
+# PREPEND sudo IF MADS IS INSTALLED SYSTEM-WIDE!
+cmake --build build -t install
+```
+
+Once installed, and provided that you have a running broker and the settings contain a `[machinetool]` section, you may run the plugin from the same termninal in which you have activated the Python venv:
+
+```sh
+mads sink machinetool
 ```
 
 ## Install from release
@@ -129,7 +136,7 @@ The plugin supports the following settings in the INI file:
 
 ```ini
 [machinetool]
-sub_topic = ["fmu_machine_tool"]
+sub_topic = ["model"]
 initial_position = [0, 0, 200]
 tool = {length = 100, diameter = 20, z_offset = 50}
 models_path = "models"
